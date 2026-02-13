@@ -4,6 +4,7 @@ using datasoftsunum.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+//ApplicationDbContext kullanirken veritabani olarak SQLite kullanacagimizi soyluyoruz
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

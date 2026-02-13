@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("datasoftsunum")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+80bce9024f5fda3dcd6bdbf123c40a099381e833")]
 [assembly: System.Reflection.AssemblyProductAttribute("datasoftsunum")]
 [assembly: System.Reflection.AssemblyTitleAttribute("datasoftsunum")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

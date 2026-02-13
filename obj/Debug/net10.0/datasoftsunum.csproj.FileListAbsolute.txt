@@ -212,3 +212,6 @@ C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\runtimes\win-arm\nat
 C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\runtimes\win-arm64\native\e_sqlite3.dll
 C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\runtimes\win-x64\native\e_sqlite3.dll
 C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\Microsoft.AspNetCore.JsonPatch.dll
+C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\Newtonsoft.Json.Bson.dll

@@ -2,8 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using datasoftsunum.Models;
 
 namespace datasoftsunum.Data
-{
-    public class ApplicationDbContext : DbContext//Ef Core
+{   //uygulama ile db arasinda baglanti sagliyor
+    public class ApplicationDbContext : DbContext
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
