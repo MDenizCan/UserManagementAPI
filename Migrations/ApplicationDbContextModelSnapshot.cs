@@ -16,11 +16,15 @@ namespace datasoftsunum.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.3");
 
-            modelBuilder.Entity("datasoftsunum.Models.User", b =>
+            modelBuilder.Entity("datasoftsunum.Models.Entity.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("UserAge")
                         .HasColumnType("INTEGER");
@@ -34,10 +38,6 @@ namespace datasoftsunum.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("UserNickname")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("UserPassword")
                         .IsRequired()
                         .HasColumnType("TEXT");
 

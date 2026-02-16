@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using datasoftsunum.Data;
-using datasoftsunum.Models;
+using datasoftsunum.Models.Entity;
+using datasoftsunum.Models.DTO;
 
 namespace datasoftsunum.Controllers;
 
@@ -22,11 +23,8 @@ public class UsersController : ControllerBase
     [HttpPost("register")]
     public IActionResult Register([FromBody] RegisterDto registerDto)
     {
-        //Any = bu kullanici var mi yok mu diye bakiyoruz o yuzden any kullandik
         if (_db.Users.Any(u => u.UserMail == registerDto.UserMail))
-        {
             return BadRequest("There is a user with this Email");
-        }
 
         var user = new User
         {
@@ -34,29 +32,32 @@ public class UsersController : ControllerBase
             UserSurname = registerDto.UserSurname,
             UserMail = registerDto.UserMail,
             UserNickname = registerDto.UserNickname,
-            UserPassword = registerDto.UserPassword,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(registerDto.Password)
         };
-        _db.Users.Add(user);
-        _db.SaveChanges();//tembel ef core
-        return Ok(user);
 
+        _db.Users.Add(user);
+        _db.SaveChanges();
+
+        return Ok(user);
     }
+
 
 
     [HttpPost("login")]
     public IActionResult Login([FromBody] LoginDto loginDto)
     {
-        //FirstOrDefault = bu maile sahip ilk kullaniciyi getir zaten ayni mailde baska kullanici olamaz
-        var user = _db.Users.FirstOrDefault(u => u.UserMail == loginDto.UserMail);
+        var user = _db.Users
+            .FirstOrDefault(u => u.UserMail == loginDto.UserMail);
+
         if (user == null)
             return BadRequest("Email or password incorrect");
 
-        if (user.UserPassword!= loginDto.UserPassword)
+        if (!BCrypt.Net.BCrypt.Verify(loginDto.Password, user.PasswordHash))
             return BadRequest("Email or password incorrect");
 
         return Ok("Successful");
-
     }
+
 
 
     [HttpGet]
@@ -77,24 +78,28 @@ public class UsersController : ControllerBase
         return user != null ? Ok(user) : NotFound("User not found");
     }
 
-    
+
     [HttpPost]
-    public IActionResult Create(AddUserDto addUserDto) 
-    {//dtolar modulerlik sagliyormus her seyi degistirmek istemiyorsak sadece degistirecegimiz kisimlari aliyoruz
-        var userEntity = new User()
+    public IActionResult Create(AddUserDto addUserDto)
+    {
+        var userEntity = new User
         {
             UserName = addUserDto.UserName,
             UserSurname = addUserDto.UserSurname,
             UserAge = addUserDto.UserAge,
             UserMail = addUserDto.UserMail,
             UserNickname = addUserDto.UserNickname,
-            UserPassword = addUserDto.UserPassword
-        };
-        _db.Users.Add(userEntity);
-        _db.SaveChanges();//ef core tembelmis kendi kaydedemiyor
 
-        return Ok(userEntity);//201 kullaniliyormus
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(addUserDto.Password)
+        };
+
+        _db.Users.Add(userEntity);
+        _db.SaveChanges();
+
+        return Ok(userEntity);
     }
+
+
 
 
     [HttpPut("{id}")]
@@ -102,25 +107,32 @@ public class UsersController : ControllerBase
     {
         var user = _db.Users.Find(id);
 
-        if (user == null) { return NotFound(); }
+        if (user == null)
+            return NotFound("User Not Found!");
 
         user.UserName = updateUserDto.UserName;
         user.UserSurname = updateUserDto.UserSurname;
         user.UserNickname = updateUserDto.UserNickname;
-        user.UserPassword = updateUserDto.UserPassword;
         user.UserMail = updateUserDto.UserMail;
         user.UserAge = updateUserDto.UserAge;
 
-        _db.SaveChanges();//TEMBEL EF CORE
-        return Ok();
+        if (!string.IsNullOrEmpty(updateUserDto.Password))
+        {
+            user.PasswordHash =
+                BCrypt.Net.BCrypt.HashPassword(updateUserDto.Password);
+        }
 
+        _db.SaveChanges();
+
+        return Ok();
     }
+
     /*[HttpPatch("{id}")]//calismiyor
     public IActionResult Patch(int id, [FromBody])//[FromBody]'den sonra buraya bir seyler daha gelcek galiba
     {
-        var exists = _db.Users.Find(id);
+        var user = _db.Users.Find(id);
 
-        if (exists == null) { return NotFound("User not found"); }
+        if (user == null) { return NotFound("User Not Found!"); }
         //Json Bodysine ne yazilmis ise onu degistiricek
     }*/
 

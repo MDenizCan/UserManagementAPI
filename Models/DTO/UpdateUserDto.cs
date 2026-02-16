@@ -1,11 +1,12 @@
-namespace datasoftsunum.Models;
+﻿using System;
+namespace datasoftsunum.Models.DTO;
 
-public class User
+
+public class UpdateUserDto
 {
-    public int Id { get; set; }
     public required string UserNickname { get; set; }
     public required string UserMail { get; set; }
-    public required string UserPassword { get; set; }
+    public string? Password { get; set; }
     public required string UserName { get; set; }
     public required string UserSurname { get; set; }
     public int UserAge { get; set; }

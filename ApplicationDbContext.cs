@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using datasoftsunum.Models;
+using datasoftsunum.Models.Entity;
 
 namespace datasoftsunum.Data
 {   //uygulama ile db arasinda baglanti sagliyor

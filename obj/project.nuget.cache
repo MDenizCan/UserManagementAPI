@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "4vZpx8yKb7A=",
+  "dgSpecHash": "cXt1/NhX7Q8=",
   "success": true,
   "projectFilePath": "C:\\Users\\forra\\APROGRAMMING\\datasoftsunum\\datasoftsunum.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\forra\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\forra\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\forra\\.nuget\\packages\\microsoft.aspnetcore.jsonpatch\\10.0.3\\microsoft.aspnetcore.jsonpatch.10.0.3.nupkg.sha512",
     "C:\\Users\\forra\\.nuget\\packages\\microsoft.aspnetcore.mvc.newtonsoftjson\\10.0.3\\microsoft.aspnetcore.mvc.newtonsoftjson.10.0.3.nupkg.sha512",
