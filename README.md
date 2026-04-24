@@ -1,68 +1,68 @@
-# Datasoft Sunum Projesi - Kullanıcı Yönetim Sistemi
+# User Management System API
 
-Bu proje, .NET 10 kullanılarak geliştirilmiş, temel kullanıcı yönetim işlemlerini (CRUD) ve kimlik doğrulama süreçlerini (Kayıt Olma, Giriş Yapma) kapsayan bir Web API uygulamasıdır.
+This project is a Web API application developed using .NET 10, covering basic user management operations (CRUD) and authentication processes (Registration, Login).
 
-## 🚀 Kullanılan Teknolojiler
+## 🚀 Technologies Used
 
-Projede modern ve performanslı bir yapı oluşturmak adına aşağıdaki teknolojiler tercih edilmiştir:
+The following technologies were chosen to create a modern and high-performance structure:
 
-- **Backend Framework:** [.NET 10](https://dotnet.microsoft.com/) - En güncel .NET sürümü ile yüksek performans ve güvenlik.
-- **Web API:** [ASP.NET Core Web API](https://learn.microsoft.com/en-us/aspnet/core/web-api/) - RESTful servis mimarisi.
-- **Veritabanı (DBMS):** [SQLite](https://www.sqlite.org/) - Hafif, dosya tabanlı ve kolay yönetilebilir ilişkisel veritabanı.
-- **ORM (Object-Relational Mapping):** [Entity Framework Core 10](https://learn.microsoft.com/en-us/ef/core/) - Veritabanı işlemleri için modern ORM katmanı.
-- **Güvenlik:** [BCrypt.Net-Next](https://github.com/BcryptNet/bcrypt.net) - Parolaların güvenli bir şekilde hash'lenmesi ve saklanması.
-- **JSON Serileştirme:** [Newtonsoft.Json](https://www.newtonsoft.com/json) - Esnek JSON işleme.
+- **Backend Framework:** [.NET 10](https://dotnet.microsoft.com/) - High performance and security with the latest .NET version.
+- **Web API:** [ASP.NET Core Web API](https://learn.microsoft.com/en-us/aspnet/core/web-api/) - RESTful service architecture.
+- **Database (DBMS):** [SQLite](https://www.sqlite.org/) - Lightweight, file-based, and easy-to-manage relational database.
+- **ORM (Object-Relational Mapping):** [Entity Framework Core 10](https://learn.microsoft.com/en-us/ef/core/) - Modern ORM layer for database operations.
+- **Security:** [BCrypt.Net-Next](https://github.com/BcryptNet/bcrypt.net) - Secure hashing and storage of passwords.
+- **JSON Serialization:** [Newtonsoft.Json](https://www.newtonsoft.com/json) - Flexible JSON processing.
 
-## 🛠️ Proje Özellikleri
+## 🛠️ Project Features
 
-- **Kullanıcı Kayıt Sistemi:** Şifreler BCrypt ile hash'lenerek güvenli bir şekilde saklanır.
-- **Kimlik Doğrulama:** Email ve şifre kontrolü ile güvenli giriş.
-- **Tam CRUD Desteği:** Kullanıcı ekleme, listeleme, güncelleme ve silme işlemleri.
-- **Veritabanı Migrations:** EF Core Migrations ile veritabanı şeması kolayca yönetilebilir.
-- **DTO (Data Transfer Object) Kullanımı:** Veri transferi ve güvenliği için optimize edilmiş modeller.
+- **User Registration System:** Passwords are securely stored by hashing with BCrypt.
+- **Authentication:** Secure login with email and password verification.
+- **Full CRUD Support:** User creation, listing, updating, and deletion operations.
+- **Database Migrations:** Database schema can be easily managed with EF Core Migrations.
+- **DTO (Data Transfer Object) Usage:** Models optimized for data transfer and security.
 
-## 📌 API Uç Noktaları (Endpoints)
+## 📌 API Endpoints
 
-### Kullanıcı İşlemleri (`/api/users`)
+### User Operations (`/api/users`)
 
-| İşlem | Metot | Endpoint | Açıklama |
+| Operation | Method | Endpoint | Description |
 |---|---|---|---|
-| Kayıt Ol | `POST` | `/api/users/register` | Yeni bir kullanıcı oluşturur (Şifre hash'lenir). |
-| Giriş Yap | `POST` | `/api/users/login` | Mevcut kullanıcı bilgilerini doğrular. |
-| Tümünü Getir | `GET` | `/api/users` | Sistemdeki tüm kullanıcıları listeler. |
-| ID ile Getir | `GET` | `/api/users/{id}` | Belirtilen ID'ye sahip kullanıcıyı getirir. |
-| Güncelle | `PUT` | `/api/users/{id}` | Kullanıcı bilgilerini günceller. |
-| Sil | `DELETE` | `/api/users/{id}` | Kullanıcıyı sistemden tamamen kaldırır. |
+| Register | `POST` | `/api/users/register` | Creates a new user (Password is hashed). |
+| Login | `POST` | `/api/users/login` | Verifies existing user credentials. |
+| Get All | `GET` | `/api/users` | Lists all users in the system. |
+| Get by ID | `GET` | `/api/users/{id}` | Retrieves the user with the specified ID. |
+| Update | `PUT` | `/api/users/{id}` | Updates user information. |
+| Delete | `DELETE` | `/api/users/{id}` | Completely removes the user from the system. |
 
-## ⚙️ Kurulum ve Çalıştırma
+## ⚙️ Installation and Setup
 
-1.  **Bağımlılıkları Yükleyin:**
+1.  **Install Dependencies:**
     ```bash
     dotnet restore
     ```
 
-2.  **Veritabanını Güncelleyin:**
-    EF Core Migrations kullanarak veritabanı dosyasını oluşturun:
+2.  **Update Database:**
+    Create the database file using EF Core Migrations:
     ```bash
     dotnet ef database update
     ```
 
-3.  **Projeyi Çalıştırın:**
+3.  **Run the Project:**
     ```bash
     dotnet run
     ```
-    API varsayılan olarak `http://localhost:5033` (veya `https://localhost:7198`) adresinde çalışacaktır.
+    The API will run by default at `http://localhost:5033` (or `https://localhost:7198`).
 
-## 🗄️ Veritabanı Yapısı
+## 🗄️ Database Structure
 
-Proje içerisinde SQLite kullanılmaktadır (`datasoftsunum.db`). Kullanıcı tablosu şunları içerir:
+The project uses SQLite (`datasoftsunum.db`). The Users table includes:
 - `Id` (Primary Key)
 - `UserName`
 - `UserSurname`
-- `UserMail` (Benzersiz/Unique)
+- `UserMail` (Unique)
 - `UserNickname`
 - `UserAge`
-- `PasswordHash` (Hash'lenmiş parola)
+- `PasswordHash` (Hashed password)
 
 ---
-*Bu proje bir eğitim veya sunum materyali olarak tasarlanmıştır.*
+*This project is designed as a training or presentation material.*
