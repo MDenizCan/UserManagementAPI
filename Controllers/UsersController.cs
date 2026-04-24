@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using datasoftsunum.Data;
 using datasoftsunum.Models.Entity;
 using datasoftsunum.Models.DTO;
+using System.Numerics;
 
 namespace datasoftsunum.Controllers;
 
@@ -23,6 +24,7 @@ public class UsersController : ControllerBase
     [HttpPost("register")]
     public IActionResult Register([FromBody] RegisterDto registerDto)
     {
+        //sarti saglayan en az bir kayit var mi? boolean doner
         if (_db.Users.Any(u => u.UserMail == registerDto.UserMail))
             return BadRequest("There is a user with this Email");
 
@@ -36,7 +38,7 @@ public class UsersController : ControllerBase
         };
 
         _db.Users.Add(user);
-        _db.SaveChanges();
+        _db.SaveChanges();//tembel ef core
 
         return Ok(user);
     }
@@ -46,14 +48,18 @@ public class UsersController : ControllerBase
     [HttpPost("login")]
     public IActionResult Login([FromBody] LoginDto loginDto)
     {
-        var user = _db.Users
-            .FirstOrDefault(u => u.UserMail == loginDto.UserMail);
+        //kendimi deniyorum
+        //db de tum user mailleri tarayip loginDto'daki mail ile karsilastiriyor
+        //FirstOrDefault sarti saglayan ilk kaydi getir, yoksa null dondur
+        var user = _db.Users.FirstOrDefault(u => u.UserMail == loginDto.UserMail);
 
+        //eger bulamadiysa null doner o zaman boyle bir mail kayitli olmadigi anlasiliyor
         if (user == null)
-            return BadRequest("Email or password incorrect");
+            return BadRequest("Email or password is incorrect");
 
+        //eger mail kayitli ise ama parola yanlis ise: parola karsilastirmasini biraz daha arastirmam lazim 
         if (!BCrypt.Net.BCrypt.Verify(loginDto.Password, user.PasswordHash))
-            return BadRequest("Email or password incorrect");
+            return BadRequest("Email or password is incorrect");
 
         return Ok("Successful");
     }
@@ -94,7 +100,7 @@ public class UsersController : ControllerBase
         };
 
         _db.Users.Add(userEntity);
-        _db.SaveChanges();
+        _db.SaveChanges();//tembel ef core
 
         return Ok(userEntity);
     }
@@ -122,19 +128,19 @@ public class UsersController : ControllerBase
                 BCrypt.Net.BCrypt.HashPassword(updateUserDto.Password);
         }
 
-        _db.SaveChanges();
+        _db.SaveChanges();//tembel ef core
 
-        return Ok();
+        return Ok(user);
     }
 
-    /*[HttpPatch("{id}")]//calismiyor
-    public IActionResult Patch(int id, [FromBody])//[FromBody]'den sonra buraya bir seyler daha gelcek galiba
-    {
-        var user = _db.Users.Find(id);
+    //[HttpPatch("{id}")]//calismiyor
+    //public IActionResult Patch(int id, [FromBody])//[FromBody]'den sonra buraya bir seyler daha gelcek galiba
+    //{
+    //    var user = _db.Users.Find(id);
 
-        if (user == null) { return NotFound("User Not Found!"); }
-        //Json Bodysine ne yazilmis ise onu degistiricek
-    }*/
+    //    if (user == null) { return NotFound("User Not Found!"); }
+    //    //Json Bodysine ne yazilmis ise onu degistiricek
+    //}
 
 
     [HttpDelete("{id}")]

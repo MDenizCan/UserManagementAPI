@@ -216,3 +216,4 @@ C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\Microsoft.AspNetCore
 C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
 C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\Newtonsoft.Json.Bson.dll
 C:\Users\forra\APROGRAMMING\datasoftsunum\bin\Debug\net10.0\BCrypt.Net-Next.dll
+C:\Users\forra\APROGRAMMING\datasoftsunum\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
