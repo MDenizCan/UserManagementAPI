@@ -1,5 +1,5 @@
 # User Management System API
-
+This is my 2nd project that i developed during my internship 
 This project is a Web API application developed using .NET 10, covering basic user management operations (CRUD) and authentication processes (Registration, Login).
 
 ## 🚀 Technologies Used
